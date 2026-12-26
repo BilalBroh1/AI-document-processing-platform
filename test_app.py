@@ -8,6 +8,7 @@ from openai import OpenAI
 
 os.environ["DATABASE_URL"] = "sqlite://"
 os.environ.pop("OPENAI_API_KEY", None)
+os.environ.pop("GEMINI_API_KEY", None)
 from app import extraction, main
 from app.benchmark import samples
 from sqlalchemy import create_engine
@@ -110,3 +111,42 @@ def test_openai(monkeypatch, mime, kind):
     assert result["fields"] == truth
     assert list(result["issues"]) == ["number"]
     assert result["cost"] == pytest.approx(0.000072)
+
+
+@pytest.mark.parametrize("mime", ["application/pdf", "text/plain", "image/jpeg"])
+def test_gemini(monkeypatch, mime):
+    _, data, truth = next(samples())
+    monkeypatch.setenv("GEMINI_API_KEY", "mock")
+    monkeypatch.setattr(extraction, "MODEL", "gemini-3.1-flash-lite")
+
+    def respond(url, headers, json, timeout):
+        assert headers["x-goog-api-key"] == "mock"
+        assert url.endswith("gemini-3.1-flash-lite:generateContent")
+        part = json["contents"][0]["parts"][0]
+        if mime == "text/plain":
+            assert part["text"] == data.decode()
+        else:
+            assert part["inlineData"]["mimeType"] == mime
+        assert "responseJsonSchema" in json["generationConfig"]
+        return httpx.Response(200, request=httpx.Request("POST", url), json=payload)
+
+    payload = {
+        "candidates": [
+            {
+                "content": {
+                    "parts": [
+                        {"text": json.dumps({"fields": truth, "uncertain": ["tax"]})}
+                    ]
+                }
+            }
+        ],
+        "usageMetadata": {
+            "promptTokenCount": 200,
+            "candidatesTokenCount": 50,
+            "thoughtsTokenCount": 10,
+        },
+    }
+    monkeypatch.setattr(httpx, "post", respond)
+    result = extraction.extract(data, mime)
+    assert result["fields"] == truth and list(result["issues"]) == ["tax"]
+    assert result["output_tokens"] == 60 and result["input_tokens"] == 200

@@ -76,7 +76,9 @@ function App() {
   const run = () => {
     if (
       local ||
-      confirm("Send eight sample documents to OpenAI? API charges apply.")
+      confirm(
+        `Send eight sample documents to ${data.model}? Quota or charges may apply.`,
+      )
     )
       action("Running benchmark", () => api("benchmark", { method: "POST" }));
   };
@@ -178,6 +180,7 @@ function App() {
                 review={page === 1}
                 load={load}
                 local={local}
+                model={data.model}
               />
             </section>
           </>
@@ -212,7 +215,7 @@ function Stats({ items }) {
   );
 }
 
-function Documents({ docs, select, review, load, local }) {
+function Documents({ docs, select, review, load, local, model }) {
   const [q, search] = useState(""),
     [filter, setFilter] = useState(0);
   const rows = docs.filter(
@@ -304,8 +307,8 @@ function Documents({ docs, select, review, load, local }) {
             <>
               <p>
                 {local
-                  ? "TXT in local mode · Add an OpenAI key for PDF, PNG and JPEG"
-                  : "PDF, PNG, JPEG or TXT · Up to 8 MB · Sent to OpenAI"}
+                  ? "TXT in local mode · Add a Gemini or OpenAI key for PDF, PNG and JPEG"
+                  : `PDF, PNG, JPEG or TXT · Up to 8 MB · Sent to ${model}`}
               </p>
               <button onClick={load}>
                 <Database />
@@ -319,7 +322,7 @@ function Documents({ docs, select, review, load, local }) {
         {rows.length} documents{" "}
         {docs.length > 0 && !review && (
           <span>
-            {local ? "TXT only · Local parser" : "Uploads sent to OpenAI"} · 8
+            {local ? "TXT only · Local parser" : `Uploads sent to ${model}`} · 8
             MB max
           </span>
         )}

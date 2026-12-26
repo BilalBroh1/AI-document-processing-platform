@@ -7,3 +7,4 @@ openai==2.8.1
 pydantic==2.12.4
 pillow==12.2.0
 pycountry==24.6.1
+httpx==0.28.1

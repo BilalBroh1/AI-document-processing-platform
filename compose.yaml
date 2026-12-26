@@ -20,6 +20,10 @@ services:
       - "127.0.0.1:3000:3000"
     environment:
       DATABASE_URL: postgresql+psycopg://postgres:folio_local@db/folio
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      GEMINI_INPUT_PER_MILLION: ${GEMINI_INPUT_PER_MILLION:-0}
+      GEMINI_OUTPUT_PER_MILLION: ${GEMINI_OUTPUT_PER_MILLION:-0}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       INPUT_PER_MILLION: ${INPUT_PER_MILLION:-0.40}
       OUTPUT_PER_MILLION: ${OUTPUT_PER_MILLION:-1.60}

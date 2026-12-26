@@ -1,3 +1,4 @@
+import httpx
 import os
 from datetime import UTC, datetime
 from io import BytesIO
@@ -117,7 +118,8 @@ def upload(file: UploadFile):
     mime = detect(data)
     if MODEL == "local" and mime != "text/plain":
         raise HTTPException(
-            400, "Set OPENAI_API_KEY for PDFs and images. Local mode supports TXT."
+            400,
+            "Set GEMINI_API_KEY or OPENAI_API_KEY for PDFs and images. Local mode supports TXT.",
         )
     result = extract(data, mime)
     with Session(engine) as db:
@@ -165,13 +167,28 @@ def benchmark():
     return result
 
 
+@app.exception_handler(httpx.HTTPStatusError)
+async def gemini_error(request, exc):
+    from fastapi.responses import JSONResponse
+
+    code = exc.response.status_code
+    message = {
+        429: "Gemini quota reached. Try again later.",
+        404: "Check GEMINI_MODEL availability.",
+        400: "Check the Gemini key, model and document.",
+        403: "Check Gemini key permissions.",
+    }.get(code, "Gemini request failed.")
+    return JSONResponse({"detail": message}, status_code=429 if code == 429 else 502)
+
+
+@app.exception_handler(httpx.HTTPError)
 @app.exception_handler(OpenAIError)
 @app.exception_handler(ValueError)
 async def provider_error(request, exc):
     from fastapi.responses import JSONResponse
 
     return JSONResponse(
-        {"detail": "Extraction failed. Check the file, OpenAI key and quota."},
+        {"detail": "Extraction failed. Check the file, API key and quota."},
         status_code=502,
     )
 
