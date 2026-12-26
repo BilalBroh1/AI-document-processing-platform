@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "lucide-react": "^0.544.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^7.3.8"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

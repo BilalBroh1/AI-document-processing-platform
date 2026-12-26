@@ -1,0 +1,9 @@
+RECEIPT
+──────────────────────────────
+Vendor:         Atlas Coffee
+Number:         AC-312
+Date:           2026-04-15
+Currency:       USD
+Subtotal:       32.50
+Sales tax:      2.60
+Total:          35.10

@@ -1,0 +1,9 @@
+INVOICE
+──────────────────────────────
+Vendor:         Forma Studio
+Invoice ID:     FS-1048
+Date:           2026-04-18
+Currency:       USD
+Subtotal:       2400.00
+Tax:            192.00
+Total:          2592.00

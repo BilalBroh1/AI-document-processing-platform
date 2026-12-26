@@ -1,0 +1,9 @@
+INVOICE
+──────────────────────────────
+Vendor:         Cedar & Co
+Number:         CC-129
+Date:           2026-04-11
+Currency:       USD
+Subtotal:       460.00
+Tax:            36.80
+Total:          496.80

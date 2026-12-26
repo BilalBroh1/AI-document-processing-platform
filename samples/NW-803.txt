@@ -1,0 +1,9 @@
+INVOICE
+──────────────────────────────
+Vendor:         Northwind Supply
+Number:         NW-803
+Date:           2026-04-17
+Currency:       USD
+Subtotal:       850.00
+Tax:            68.00
+Total:          918.00

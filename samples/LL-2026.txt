@@ -1,0 +1,9 @@
+INVOICE
+──────────────────────────────
+Vendor:         Linear Labs
+Number:         LL-2026
+Date:           2026-04-16
+Currency:       EUR
+Subtotal:       120.00
+Tax:            24.00
+Total:          144.00

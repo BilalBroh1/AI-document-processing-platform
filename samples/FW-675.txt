@@ -1,0 +1,9 @@
+INVOICE
+──────────────────────────────
+Vendor:         Fieldwork
+Number:         FW-675
+Date:           09 Apr 2026
+Currency:       EUR
+Subtotal:       760.00
+Tax:            152.00
+Total:          912.00

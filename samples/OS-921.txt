@@ -1,0 +1,9 @@
+INVOICE
+──────────────────────────────
+Vendor:         Orbit Systems
+Number:         OS-921
+Date:           2026-04-13
+Currency:       GBP
+Subtotal:       1600.00
+Tax:            320.00
+Total:          1920.00

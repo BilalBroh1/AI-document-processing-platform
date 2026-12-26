@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: folio_local
+      POSTGRES_DB: folio
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d folio"]
+      interval: 2s
+      timeout: 4s
+      retries: 20
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:folio_local@db/folio
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INPUT_PER_MILLION: ${INPUT_PER_MILLION:-0.40}
+      OUTPUT_PER_MILLION: ${OUTPUT_PER_MILLION:-1.60}
+volumes:
+  data:
